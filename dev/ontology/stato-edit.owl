@@ -646,7 +646,6 @@ https://sourceforge.net/tracker/?func=detail&amp;aid=3603413&amp;group_id=177891
             </rdf:Description>
         </owl:equivalentProperty>
         <owl:inverseOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
         <obo:IAO_0000111 xml:lang="en">is part of</obo:IAO_0000111>
         <obo:IAO_0000112 xml:lang="en">my brain is part of my body (continuant parthood, two material entities)</obo:IAO_0000112>
         <obo:IAO_0000112 xml:lang="en">my stomach cavity is part of my stomach (continuant parthood, immaterial entity is part of material entity)</obo:IAO_0000112>
@@ -669,7 +668,6 @@ A continuant cannot be part of an occurrent: use &apos;participates in&apos;. An
     <!-- http://purl.obolibrary.org/obo/BFO_0000051 -->
 
     <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/BFO_0000051">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
         <obo:IAO_0000111 xml:lang="en">has part</obo:IAO_0000111>
         <obo:IAO_0000112 xml:lang="en">my body has part my brain (continuant parthood, two material entities)</obo:IAO_0000112>
         <obo:IAO_0000112 xml:lang="en">my stomach has part my stomach cavity (continuant parthood, material entity has part immaterial entity)</obo:IAO_0000112>
@@ -1535,7 +1533,6 @@ https://sourceforge.net/tracker/index.php?func=detail&amp;aid=3512902&amp;group_
     <!-- http://purl.obolibrary.org/obo/RO_0001025 -->
 
     <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0001025">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
         <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/BFO_0000004"/>
         <rdfs:domain>
             <owl:Class>
@@ -1867,6 +1864,29 @@ Not extracting to separate ontology (stato-experimental.owl) due to IDs already 
         <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
         <obo:IAO_0000115 xml:lang="en">computed_from is a relation between 2 information content entity denoting how one is derived from another on through the application of a data transformation or computation process.</obo:IAO_0000115>
         <rdfs:label>computed from</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f -->
+
+    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000761"/>
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000762"/>
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+        <obo:IAO_0000115>is_nested_within is a relation to capture how field main plots are related to blocks and main_main plots</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>BIOFAIR pathfinder project</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">is_nested_within</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -10463,6 +10483,27 @@ sample for particles of interest based on qualities determined by gating) or dis
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000001"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/OBI_0000750"/>
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000248"/>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000136"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_9606"/>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <obo:IAO_0000111 xml:lang="en">cross over design</obo:IAO_0000111>
         <obo:IAO_0000112 xml:lang="en">PMID: 17601993-Objective: HIV-infected patients with lipodystrophy (HIV-lipodystrophy) are insulin resistant and have elevated plasma free fatty acid (FFA) concentrations. We aimed to explore the mechanisms underlying FFA-induced insulin resistance in patients with HIV-lipodystrophy. Research Design and Methods: Using a randomized placebo-controlled cross-over design, we studied the effects of an overnight acipimox-induced suppression of FFA on glucose and FFA metabolism by using stable isotope labelled tracer techniques during basal conditions and a two-stage euglycemic, hyperinsulinemic clamp (20 mU insulin/m(2)/min; 50 mU insulin/m(2)/min) in nine patients with nondiabetic HIV-lipodystrophy. All patients received antiretroviral therapy. Biopsies from the vastus lateralis muscle were obtained during each stage of the clamp. Results: Acipimox treatment reduced basal FFA rate of appearance by 68.9% (52.6%-79.5%) and decreased plasma FFA concentration by 51.6 % (42.0%-58.9%), (both, P &lt; 0.0001). Endogenous glucose production was not influenced by acipimox. During the clamp the increase in glucose-uptake was significantly greater after acipimox treatment compared to placebo (acipimox: 26.85 (18.09-39.86) vs placebo: 20.30 (13.67-30.13) mumol/kg/min; P &lt; 0.01). Insulin increased phosphorylation of Akt (Thr(308)) and GSK-3beta (Ser(9)), decreased phosphorylation of glycogen synthase (GS) site 3a+b and increased GS-activity (I-form) in skeletal muscle (P &lt; 0.01). Acipimox decreased phosphorylation of GS (site 3a+b) (P &lt; 0.02) and increased GS-activity (P &lt; 0.01) in muscle. Conclusion: The present study provides direct evidence that suppression of lipolysis in patients with HIV-lipodystrophy improves insulin-stimulated peripheral glucose-uptake. The increased glucose-uptake may in part be explained by increased dephosphorylation of GS (site 3a+b) resulting in increased GS activity.</obo:IAO_0000112>
         <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000120"/>
@@ -10569,18 +10610,34 @@ sample for particles of interest based on qualities determined by gating) or dis
                 <owl:someValuesFrom>
                     <owl:Class>
                         <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000767"/>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000001"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
                             <owl:Class>
                                 <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000765"/>
                                     <owl:Restriction>
                                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_25c64764_e086_455d_8cb5_85bfc7fcf311"/>
+                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000748"/>
                                     </owl:Restriction>
                                 </owl:intersectionOf>
                             </owl:Class>
                             <owl:Restriction>
                                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
                             </owl:Restriction>
                         </owl:intersectionOf>
                     </owl:Class>
@@ -21002,6 +21059,7 @@ plot_RadialPlot(data, na.exclude = TRUE, negatives = &quot;remove&quot;,
         <obo:IAO_0000117>Orlaith Burke</obo:IAO_0000117>
         <obo:IAO_0000117 xml:lang="en">Philippe Rocca-Serra</obo:IAO_0000117>
         <obo:IAO_0000118>treatment combination</obo:IAO_0000118>
+        <obo:IAO_0000118>treatment level</obo:IAO_0000118>
         <obo:IAO_0000119 xml:lang="en">STATO</obo:IAO_0000119>
         <obo:STATO_0000032 xml:lang="en"></obo:STATO_0000032>
         <rdfs:label xml:lang="en">factor level combination</rdfs:label>
@@ -26520,6 +26578,12 @@ http://finzi.psych.upenn.edu/library/OutlierDM/html/rgrubbs.test.html</obo:STATO
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0500000"/>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000264"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000001"/>
                 <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000248"/>
             </owl:Restriction>
@@ -26532,6 +26596,32 @@ http://finzi.psych.upenn.edu/library/OutlierDM/html/rgrubbs.test.html</obo:STATO
                         <owl:intersectionOf rdf:parseType="Collection">
                             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000447"/>
                             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000448"/>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000001"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000762"/>
+                                            <owl:Restriction>
+                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000761"/>
+                                            </owl:Restriction>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
                         </owl:intersectionOf>
                     </owl:Class>
                 </owl:someValuesFrom>
@@ -26553,10 +26643,10 @@ http://finzi.psych.upenn.edu/library/OutlierDM/html/rgrubbs.test.html</obo:STATO
                         <owl:intersectionOf rdf:parseType="Collection">
                             <owl:Class>
                                 <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000765"/>
                                     <owl:Restriction>
                                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_25c64764_e086_455d_8cb5_85bfc7fcf311"/>
+                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000748"/>
                                     </owl:Restriction>
                                 </owl:intersectionOf>
                             </owl:Class>
@@ -26565,10 +26655,10 @@ http://finzi.psych.upenn.edu/library/OutlierDM/html/rgrubbs.test.html</obo:STATO
                                 <owl:someValuesFrom>
                                     <owl:Class>
                                         <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_67694d9d_c943_448f_a575_46a7562e4728"/>
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000762"/>
                                             <owl:Restriction>
                                                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
                                             </owl:Restriction>
                                         </owl:intersectionOf>
                                     </owl:Class>
@@ -33262,6 +33352,14 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000743">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000309"/>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115 xml:lang="en">A Hasse diagram is a mathematical flowchart used to visualize a finite partially ordered set (poset). Named after the German mathematician Helmut Hasse, it simplifies a relationship by stripping away redundant data and utilizing vertical position to convey structure.
+When applied to the context of study design, Hasse diagrams provide a principled means for visualizing the structure of statistical designs constructed by crossing and nesting of experimental factors.</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>https://arxiv.org/pdf/1912.8567</obo:IAO_0000119>
+        <obo:IAO_0000119>https://en.wikipedia.org/wiki/Hasse_diagram</obo:IAO_0000119>
         <rdfs:label xml:lang="en">Hasse diagram</rdfs:label>
     </owl:Class>
     
@@ -33271,6 +33369,12 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000744">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000309"/>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a randomization diagram is a visual flowchart or schema used in research and statistics to model how participants or experimental units are randomly assigned to different treatment groups. It serves as a blueprint for the experimental or randomization design, ensuring that the process is transparent, reproducible, and free from selection bias.</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>adapted from https://pmc.ncbi.nlm.nih.gov/articles/PMC3136079/</obo:IAO_0000119>
         <rdfs:label xml:lang="en">randomization diagram</rdfs:label>
     </owl:Class>
     
@@ -33280,7 +33384,15 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000745">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0500000"/>
+        <obo:IAO_0000115>A Williams design (or Williams Latin square design) is a specialized type of crossover study design used in clinical trials, bioequivalence studies, and human abuse potential (HAP) evaluations. This specialized type of crossover study design  is balanced for first-order carryover (residual) effects using generalized Latin squares. First proposed by E.J. Williams in 1949, it allows researchers to test multiple treatments on the same subjects over different time periods while using the minimum number of participants possible.
+The prrimary advantages are:
+Statistical Efficiency: Because subjects act as their own controls, it maximizes statistical power while utilizing significantly fewer subjects than a parallel-group design. 
+Eliminates Sequence Bias: Because treatment A follows treatment B just as often as treatment B follows treatment A, researchers can confidently isolate actual treatment effects from sequence effects.</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
         <obo:IAO_0000118>Williams design</obo:IAO_0000118>
+        <obo:IAO_0000118>Williams latin square design</obo:IAO_0000118>
+        <obo:IAO_0000119>adapted from https://statpages.info/latinsq.html</obo:IAO_0000119>
+        <obo:STATO_0000041>https://www.rdocumentation.org/packages/crossdes/versions/1.1-2/topics/williams</obo:STATO_0000041>
         <rdfs:label xml:lang="en">williams study design</rdfs:label>
     </owl:Class>
     
@@ -33290,7 +33402,9 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000746">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000642"/>
+        <obo:IAO_0000114>&apos;ready for release&apos;</obo:IAO_0000114>
         <obo:IAO_0000115 xml:lang="en">a column is a matrix with the dimension n x 1</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
         <obo:IAO_0000118>column matrix</obo:IAO_0000118>
         <obo:IAO_0000118 xml:lang="en">column vector</obo:IAO_0000118>
         <rdfs:label xml:lang="en">column</rdfs:label>
@@ -33302,10 +33416,25 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000747">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000642"/>
+        <obo:IAO_0000114>&apos;ready for release&apos;</obo:IAO_0000114>
         <obo:IAO_0000115 xml:lang="en">a row is a matrix with the dimension 1 x n</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
         <obo:IAO_0000118>row matrix</obo:IAO_0000118>
         <obo:IAO_0000118 xml:lang="en">row vector</obo:IAO_0000118>
         <rdfs:label>row</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000748 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000748">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+        <obo:IAO_0000114>&apos;ready for release&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>a role played by a entity in a study allowing to understand the relations between experimental unit to ascertain the level of replication.</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000119>STATO</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">replicate role</rdfs:label>
     </owl:Class>
     
 
@@ -33320,14 +33449,30 @@ When a statistic applies to a specific set of data, the specific set of data is 
                 <owl:someValuesFrom>
                     <owl:Class>
                         <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000001"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
                             <owl:Class>
                                 <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000765"/>
                                     <owl:Class>
                                         <owl:complementOf>
                                             <owl:Restriction>
                                                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_25c64764_e086_455d_8cb5_85bfc7fcf311"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000748"/>
                                             </owl:Restriction>
                                         </owl:complementOf>
                                     </owl:Class>
@@ -33338,10 +33483,10 @@ When a statistic applies to a specific set of data, the specific set of data is 
                                 <owl:someValuesFrom>
                                     <owl:Class>
                                         <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_70257729_c7d0_4c3d_a56c_24abca0de85d"/>
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000766"/>
                                             <owl:Restriction>
                                                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
                                             </owl:Restriction>
                                         </owl:intersectionOf>
                                     </owl:Class>
@@ -33352,8 +33497,21 @@ When a statistic applies to a specific set of data, the specific set of data is 
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000001"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000768"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114>&apos;ready for release&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>a study design in which an equal number of treatment are applied to plots but where blocks are incomplete, meaning that the blocks do not contain the full set of possible treatments. In the designs, the plots are nested within incomplete blocks</obo:IAO_0000115>
         <obo:IAO_0000116>in the context of field trials, a study design which defines Plots nested within Blocks</obo:IAO_0000116>
-        <rdfs:label xml:lang="en">balanced complete block design</rdfs:label>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000118>BIB</obo:IAO_0000118>
+        <rdfs:label xml:lang="en">balanced incomplete block design</rdfs:label>
     </owl:Class>
     
 
@@ -33368,24 +33526,16 @@ When a statistic applies to a specific set of data, the specific set of data is 
                 <owl:someValuesFrom>
                     <owl:Class>
                         <owl:intersectionOf rdf:parseType="Collection">
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_25c64764_e086_455d_8cb5_85bfc7fcf311"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
                             <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
                                 <owl:someValuesFrom>
                                     <owl:Class>
                                         <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_70257729_c7d0_4c3d_a56c_24abca0de85d"/>
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000766"/>
                                             <owl:Restriction>
-                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de"/>
+                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
                                             </owl:Restriction>
                                         </owl:intersectionOf>
                                     </owl:Class>
@@ -33396,8 +33546,48 @@ When a statistic applies to a specific set of data, the specific set of data is 
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000001"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000748"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:intersectionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000766"/>
+                                            <owl:Restriction>
+                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                                            </owl:Restriction>
+                                        </owl:intersectionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114>&apos;ready for release&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>a study design where plots are nested within sub-blocks within (replicate) blocks</obo:IAO_0000115>
         <obo:IAO_0000116>Plots nested within Sub-Blocks within (Replicate) Blocks</obo:IAO_0000116>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
         <obo:IAO_0000118>alpha design</obo:IAO_0000118>
+        <obo:IAO_0000119></obo:IAO_0000119>
         <rdfs:label xml:lang="en">resolvable incomplete block design</rdfs:label>
     </owl:Class>
     
@@ -33407,6 +33597,23 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000751">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0500000"/>
+        <obo:IAO_0000114>&apos;ready for release&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>A Youden square design (or incomplete Latin square design) is an experimental research layout that allows investigators to evaluate treatment effects while simultaneously blocking out two separate sources of variation (rows and columns), even when the number of replications is less than the total number of treatments. Introduced by Jack Youden in 1937, it addresses a core limitation of the standard Latin square design: the strict requirement that rows, columns, and treatments must all be equal. 
+
+Core Characteristics &amp; Structure
+Rectangular, Not Square: Despite its name, a Youden square is physically a rectangle. It is structurally created by deliberately omitting one or more rows (or columns) from a standard Latin square. 
+
+Dual Blocking Structure:
+The rows function as a Randomized Complete Block Design, meaning every treatment appears exactly once in every row.
+The columns function as a Balanced Incomplete Block Design (BIBD), meaning columns are smaller than the number of treatments, but every pair of treatments appears together in the columns an equal number of times. 
+
+Balanced Properties: Because it maintains strict combinatorial balance, the unique mathematical effects of the treatments, rows, and columns can still be precisely isolated using an Analysis of Variance (ANOVA).</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000118>incomplete latin square design</obo:IAO_0000118>
+        <obo:IAO_0000119>adapted from multiple sources</obo:IAO_0000119>
+        <obo:STATO_0000041>https://www.rdocumentation.org/packages/agricolae/versions/1.3-7/topics/design.youden</obo:STATO_0000041>
         <rdfs:label xml:lang="en">Youden square design</rdfs:label>
     </owl:Class>
     
@@ -33415,9 +33622,23 @@ When a statistic applies to a specific set of data, the specific set of data is 
     <!-- http://purl.obolibrary.org/obo/STATO_0000752 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000752">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0000750"/>
-        <obo:IAO_0000115>the &apos;whole plot factor&apos; is an independent variable declared in a split-plot design and the factor levels of which are &apos;hard to change&apos; and therefore the application of whole plot factor levels is randomized to &apos;main-plots&apos; located in a block.</obo:IAO_0000115>
-        <rdfs:label xml:lang="en">whole plot factor</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0500000"/>
+        <obo:IAO_0000114>&apos;ready for release&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>a strip-plot design, or split-block design, is a two-factor experimental layout where the two treatment factors are applied independently in perpendicular strips across each block. 
+
+Key Characteristics &amp; Layout
+
+• Perpendicular Strips: Factor A is applied in horizontal strips (rows) across a block, and Factor B is applied in vertical strips (columns) down the same block.
+• Intersection Plots: The intersection where a horizontal strip and a vertical strip cross forms the individual experimental unit for measuring the interaction (A × B).
+• Symmetrical Treatment: Unlike a traditional split-plot design—where sub-factors are nested inside whole plots—strip-plot designs treat both factors symmetrically (neither is nested inside the other).
+• Precision Trade-off: The design sacrifices precision on the main effects of the two individual factors to achieve a higher precision when measuring their interaction effects. </obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000118>CCD</obo:IAO_0000118>
+        <obo:IAO_0000118>criss-cross design</obo:IAO_0000118>
+        <obo:IAO_0000118>split-block design</obo:IAO_0000118>
+        <obo:IAO_0000119>Adapted from various sourecs and Gemini interogated on 08.11.2026</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">strip-plot design</rdfs:label>
     </owl:Class>
     
 
@@ -33426,7 +33647,8 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000753">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0000750"/>
-        <rdfs:label xml:lang="en">sub-plot factor</rdfs:label>
+        <obo:IAO_0000115>the &apos;whole plot factor&apos; is an independent variable declared in a split-plot design and the factor levels of which are &apos;hard to change&apos; and therefore the application of whole plot factor levels is randomized to &apos;main-plots&apos; located in a block.</obo:IAO_0000115>
+        <rdfs:label xml:lang="en">whole plot factor</rdfs:label>
     </owl:Class>
     
 
@@ -33434,9 +33656,8 @@ When a statistic applies to a specific set of data, the specific set of data is 
     <!-- http://purl.obolibrary.org/obo/STATO_0000754 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000754">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
-        <obo:IAO_0000118>Error A</obo:IAO_0000118>
-        <rdfs:label xml:lang="en">main plot error</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0000750"/>
+        <rdfs:label xml:lang="en">sub-plot factor</rdfs:label>
     </owl:Class>
     
 
@@ -33445,183 +33666,76 @@ When a statistic applies to a specific set of data, the specific set of data is 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000755">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
+        <obo:IAO_0000114>&apos;pending final vetting&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>the main-plot error term represents the random variation or mean square error used to test the effects of the whole-plot (main-plot) factor in a Split-Plot Design. It measures the unobservable random variation and differences between whole plots (the larger, coarser experimental units).
+It differs from the sub-plot error term (Error B or Error (b)), which measures smaller-scale variation within main plots and is used to test sub-plot factors (Factor B) and interactions (A × B).</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000118>Error A</obo:IAO_0000118>
+        <obo:IAO_0000118>whole plot error term</obo:IAO_0000118>
+        <obo:IAO_0000119>Gemini interogated on 08.11.2026</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">main plot error</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000756 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000756">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
+        <obo:IAO_0000114>&apos;pending final vetting&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>the sub-plot error term (Error B or Error (b))  measures smaller-scale variation within main plots and is used to test sub-plot factors (Factor B) and interactions (A × B).</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
         <obo:IAO_0000118>Error B</obo:IAO_0000118>
+        <obo:IAO_0000119></obo:IAO_0000119>
         <rdfs:label xml:lang="en">sub-plot error</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/STATO_08d61588_5788_4209_aae2_1f20c946d5a8 -->
+    <!-- http://purl.obolibrary.org/obo/STATO_0000757 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_08d61588_5788_4209_aae2_1f20c946d5a8">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">column of plots within a block</rdfs:label>
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000757">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
+        <obo:IAO_0000114>&apos;pending final vetting&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>In a split-split-plot design, the sub-sub-plot error term (often called Error (c) or the residual error) is the random variation and interaction used as the denominator (F-test denominator) for testing the significance of the sub-sub-plot factor and its associated interactions.</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000118>Error C</obo:IAO_0000118>
+        <rdfs:label xml:lang="en">sub-sub-plot error</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/STATO_0ca81c32_3b00_4cb9_a9b7_257d7c7e3542 -->
+    <!-- http://purl.obolibrary.org/obo/STATO_0000758 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0ca81c32_3b00_4cb9_a9b7_257d7c7e3542">
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000758">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
+        <obo:IAO_0000114>&apos;pending final vetting&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>the within-subject error the portion of leftover, unexplained variability in a repeated-measures or within-subject design after one removes the variability due to main conditions and individual differences. </obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000119>Gemini interrogated on 08.11.2026</obo:IAO_0000119>
         <rdfs:label xml:lang="en">within-subject error</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/STATO_2397b9dc_02af_49b3_a9bd_0d5fa20a3fb9 -->
+    <!-- http://purl.obolibrary.org/obo/STATO_0000759 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_2397b9dc_02af_49b3_a9bd_0d5fa20a3fb9">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">long row of plots across blocks</rdfs:label>
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000759">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
+        <obo:IAO_0000114>&apos;pending final vetting&apos;</obo:IAO_0000114>
+        <obo:IAO_0000115>is the portion of total variability in a dataset that reflects individual differences between distinct participants or independent groups, rather than changes within the same participant across different conditions. It measures the random, unexplainable variation or noise that exists between separate groups of subjects who each experience only one level of an independent variable. In analysis of variance, it serves as the denominator (or part of the denominator) in the F-ratio used to test whether treatment or group means are significantly different from one another.</obo:IAO_0000115>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000118>between-groups error term</obo:IAO_0000118>
+        <obo:IAO_0000118>mean square between subject</obo:IAO_0000118>
+        <obo:IAO_0000119>Gemini interrogated on 08.11.2026</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">between-subject error</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/STATO_25c64764_e086_455d_8cb5_85bfc7fcf311 -->
+    <!-- http://purl.obolibrary.org/obo/STATO_0000760 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_25c64764_e086_455d_8cb5_85bfc7fcf311">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
-        <rdfs:label xml:lang="en">replicate role</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_3967a149_648d_4973_879d_8c7194aecf2d -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_3967a149_648d_4973_879d_8c7194aecf2d">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_efec5fd3_f631_4146_9b6c_58aa1bceca75"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">group of rows of plots</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_67694d9d_c943_448f_a575_46a7562e4728 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_67694d9d_c943_448f_a575_46a7562e4728">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000004"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000444"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">main plot</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_70257729_c7d0_4c3d_a56c_24abca0de85d -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_70257729_c7d0_4c3d_a56c_24abca0de85d">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000404"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000406"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">sub-block</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_848ac4ff_5882_4ecd_9007_e1e56abde866 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_848ac4ff_5882_4ecd_9007_e1e56abde866">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_08d61588_5788_4209_aae2_1f20c946d5a8"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">group of columns of plots</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_8638a487_13e0_42f0_b2fc_723699aa8353 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_8638a487_13e0_42f0_b2fc_723699aa8353">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0500000"/>
-        <obo:IAO_0000118>CCD</obo:IAO_0000118>
-        <obo:IAO_0000118>criss-cross design</obo:IAO_0000118>
-        <rdfs:label xml:lang="en">strip plot design</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_8a30c390_cf32_4443_9426_67865d827855"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000404"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000406"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">block</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_8a30c390_cf32_4443_9426_67865d827855 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_8a30c390_cf32_4443_9426_67865d827855">
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000760">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -33640,84 +33754,74 @@ When a statistic applies to a specific set of data, the specific set of data is 
     
 
 
-    <!-- http://purl.obolibrary.org/obo/STATO_a8fee7be_afd8_4b8d_810c_63cc88b16201 -->
+    <!-- http://purl.obolibrary.org/obo/STATO_0000761 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_a8fee7be_afd8_4b8d_810c_63cc88b16201">
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000761">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000004"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000445"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a set of main plots defined in the context of split-split-plot design</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
         <rdfs:label xml:lang="en">main main plot</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/STATO_b4a76cdd_a500_4710_a5f8_285486334437 -->
+    <!-- http://purl.obolibrary.org/obo/STATO_0000762 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_b4a76cdd_a500_4710_a5f8_285486334437">
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000762">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_0000004"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000444"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000761"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_1373e1d0_6e33_4318_8876_7c4bbf9fd50f"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a set of plots to which a common level (or combination of levels) of a ‘hard to change’ treatment factor (or set of treatment factors) is applied following a constrained randomisation.</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">main plot</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000763 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000763">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000404"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000406"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">sub-plot</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_cd7dfa05_8d90_417b_834f_2c5792fac8dc -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_cd7dfa05_8d90_417b_834f_2c5792fac8dc">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
-        <obo:IAO_0000118>Error C</obo:IAO_0000118>
-        <rdfs:label xml:lang="en">sub-sub-plot error</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_dc6f02ca_f0ae_484d_944c_8da3c8562b8b -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_dc6f02ca_f0ae_484d_944c_8da3c8562b8b">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000234"/>
-        <rdfs:label xml:lang="en">between-subject error</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_efec5fd3_f631_4146_9b6c_58aa1bceca75 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_efec5fd3_f631_4146_9b6c_58aa1bceca75">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:label xml:lang="en">row of plots within a block</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -33729,7 +33833,14 @@ When a statistic applies to a specific set of data, the specific set of data is 
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/STATO_6906351c_6d05_4fe0_b706_2101d2496a2c"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000265"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000264"/>
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000265"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -33744,32 +33855,416 @@ When a statistic applies to a specific set of data, the specific set of data is 
                 <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>In the context of field trials and study design, a plot is a part a field which receives a specific level of a treatment factor and which has a role of experimental unit. A plot may be fully characterized solely by its row and column coordinates if the study design is a completely randomized block design.</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
         <rdfs:label xml:lang="en">plot</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/STATO_ff6675e1_a32a_4af3_ad08_9169e3186037 -->
+    <!-- http://purl.obolibrary.org/obo/STATO_0000764 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_ff6675e1_a32a_4af3_ad08_9169e3186037">
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000764">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000162"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000404"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000406"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a sub-plot if a plot within a plot, as defined in split-plot design or a split-split-plot design</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119></obo:IAO_0000119>
+        <rdfs:label xml:lang="en">sub-plot</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000765 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000765">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000760"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000762"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000404"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000406"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115 xml:lang="en">a block is a structure used in study design/trial design associated to constraints in the allocation of resources (as opposed to the allocated of treatment).
+a block can be defined as the largest collection of plots (experimental units) that are assumed to behave similarly to each other (i.e. to be homogeneous) if the same treatment was applied ; generally, a contiguous array of plots</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamstep research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">block</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000766 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000766">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000404"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000406"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a subset of the plots in a block, generally a contiguous array of plots, assumed to be more homogeneous that the block, and so allowing for some within-block heterogeneity; if factorial treatment combinations are included in a sub_block, they are not required to all have a common level of a treatment factor (see main_plot)</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">sub-block</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000767 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000767">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+        <owl:disjointWith rdf:resource="http://purl.obolibrary.org/obo/STATO_0000769"/>
+        <obo:IAO_0000112></obo:IAO_0000112>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a complete block is a block (blocking structure) which contains a complete set of treatments, with each treatment level applied to distinct plots (experimental units).</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">complete block</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000768 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000768">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+        <obo:IAO_0000112></obo:IAO_0000112>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a blocking structure which contains an incomplete set of treatments
+an incomplete block is a block (blocking structure) which does not contain a complete set of treatments, each applied to distinct plots (experimental units).</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">incomplete block</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000769 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000769">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
+                        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                        <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a &quot;row of plots within a block&quot; is a set of plots organized in an horizontal sequence and confined to one unique block (complete block or incomplete block).</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamstep Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">row of plots within a block</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000770 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000770">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">column of plots within a block</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000771 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000771">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000747"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
+                                        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                                        <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:onClass>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
+                                        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                                        <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:onClass>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
                 <owl:someValuesFrom>
                     <owl:Class>
                         <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_f7d3b178_4941_4065_9a65_c28b377428de"/>
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
                             <owl:Restriction>
                                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_874741c2_28e0_4157_a37d_d6dfc12eb2c1"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
                             </owl:Restriction>
                         </owl:intersectionOf>
                     </owl:Class>
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <obo:IAO_0000112></obo:IAO_0000112>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>A &quot;long row of plots across blocks&quot; is a set of plots (experimental units) running across more than one &quot;blocks of homogeneity&quot; defined in a field trial and arranged as a plot-wide horizontal (the row) in a grid like referencing system.</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">long row of plots across blocks</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000772 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000772">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
+                                        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                                        <owl:onClass rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:onClass>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:intersectionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/STATO_0000763"/>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0001025"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000765"/>
+                            </owl:Restriction>
+                        </owl:intersectionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000112></obo:IAO_0000112>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>A &quot;long column of plots across blocks&quot; is a set of plots (experimental units) running across more than one &quot;blocks of homogeneity&quot; defined in a field trial and arranged as a plot-wide vertical (the column) in a grid like referencing system.</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
         <rdfs:label xml:lang="en">long column of plots across blocks</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000773 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000773">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000769"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000112></obo:IAO_0000112>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a set of contiguous rows within a block (or the whole experiment), assumed to be homogenous, and combined with a column or column_group  blocking structure.</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">group of rows of plots</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/STATO_0000774 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/STATO_0000774">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/STATO_0000770"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000112></obo:IAO_0000112>
+        <obo:IAO_0000114></obo:IAO_0000114>
+        <obo:IAO_0000115>a set of contiguous column within a block (or the whole experiment), assumed to be homogenous, and combined with a row or row_group blocking structure</obo:IAO_0000115>
+        <obo:IAO_0000117>Andrew Mead</obo:IAO_0000117>
+        <obo:IAO_0000117>Philippe Rocca-Serra</obo:IAO_0000117>
+        <obo:IAO_0000117>Richard Ostler</obo:IAO_0000117>
+        <obo:IAO_0000119>Rothamsted Research</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">group of columns of plots</rdfs:label>
     </owl:Class>
     
 
